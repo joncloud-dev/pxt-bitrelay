@@ -1,4 +1,4 @@
 built/
-pxt_modules/
 node_modules/
-.pxt/
+pxt_modules/
+.DS_Store

@@ -1,0 +1,17 @@
+name: build
+
+# Compiles the extension (with test.ts) through the MakeCode cloud C++ build,
+# so a change that breaks the micro:bit build fails here before teachers load it.
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npx -y makecode@1.3.6 build

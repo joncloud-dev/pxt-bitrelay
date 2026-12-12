@@ -8,10 +8,15 @@ server (`POST /api/microbit/classes`).
 ## Use as an extension
 
 In the [MakeCode editor](https://makecode.microbit.org/) open **Extensions** and paste
-the repository URL of the published `pxt-bitrelay` package (MakeCode expects `pxt.json`
-at the repository root). The project needs a micro:bit **V2** (the OSCORE crypto is C++,
-compiled by MakeCode on download). The simulator runs the program without transmitting
-radio frames.
+
+    https://github.com/joncloud-dev/pxt-bitrelay
+
+The project needs a micro:bit **V2** (the OSCORE crypto is C++, compiled by MakeCode on
+download; the first download of a project can take a minute). The simulator runs the
+program without transmitting radio frames.
+
+The server, teacher web page and USB bridge page live in
+[joncloud-dev/bitrelay](https://github.com/joncloud-dev/bitrelay).
 
 The `bitrelay start class` block takes the **class code** shown once when you create
 a class in the teacher UI (about 42 base32 characters), not the 4-hex class id.
@@ -29,14 +34,14 @@ a class in the teacher UI (about 42 base32 characters), not the 4-hex class id.
   student device: it forwards every student `'J'` frame it hears to the computer or phone
   it is plugged into, and transmits the `'K'` replies. It holds no keys (frames are
   end-to-end OSCORE). A prebuilt hex is served as `/bitrelay-bridge.hex`; the project is
-  `makecode/bridge/`. Do not combine with `bitrelay start`.
+  `makecode/bridge/` in the bitrelay repo. Do not combine with `bitrelay start`.
 
   USB serial line protocol (115200 8N1, one `\n`-terminated line each):
   bridge → host `J <hex frame> <rssi>` and `I <version> <group>`; host → bridge
   `K <hex frame>` (≤61 bytes), `G <0..255>` (set group, answers `I`) and `?` (answers `I`).
   Other lines are ignored. The bridge reads CODAL datagrams directly because
   `radio.readRawPacket` zero-pads and loses the frame length, which the server needs.
-  `test/bridge-host.py` is a desktop host (pyserial) that relays to `POST /api/microbit/relay`.
+  `test/bridge-host.py` in the bitrelay repo is a desktop host (pyserial) that relays to `POST /api/microbit/relay`.
 
 The extension owns `radio.onDataReceived`, so it cannot be combined with standard
 `on radio received` blocks. It uses radio band 7, matching the gateway default.
